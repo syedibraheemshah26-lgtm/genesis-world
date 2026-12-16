@@ -251,7 +251,95 @@ the inhabitant act.
 
 ---
 
-## 7. CLI
+## 7. Running it on a phone
+
+The UI is responsive: below 760 px it collapses to a single column, the topbar
+sticks, and every control gets a 40 px tap target. The canvases scale with
+`aspect-ratio`, so nothing needs a resize handler.
+
+**Same Wi-Fi (your own machine).** Bind to all interfaces instead of loopback:
+
+```sh
+python3 server/bridge.py --host 0.0.0.0 --port 8440
+hostname -I | awk '{print $1}'      # your LAN address, e.g. 192.168.1.24
+```
+
+Then open `http://192.168.1.24:8440` on the phone. If it will not load, the
+firewall is blocking the port (`sudo ufw allow 8440/tcp` on Linux; allow the
+Python binary on macOS).
+
+### Termux (Android, no root, no PC)
+
+Install Termux from **F-Droid** (the Play Store build is abandoned and its
+packages are broken). Then, in Termux:
+
+```sh
+pkg update -y && pkg upgrade -y
+pkg install -y git clang make python
+
+git clone https://github.com/syedibraheemshah26-lgtm/genesis-world
+cd genesis-world
+make CC=clang -j4                      # ~10 s; Termux ships clang, not gcc
+make CC=clang test                     # optional: 133 checks + 29 tests
+```
+
+Run it and open it on the phone itself:
+
+```sh
+python3 server/bridge.py --host 0.0.0.0 --port 8440
+```
+
+then Chrome -> `http://127.0.0.1:8440` (or, from Termux, `termux-open-url
+http://127.0.0.1:8440`). `--host 0.0.0.0` also lets a tablet or laptop on the
+same Wi-Fi reach it at `http://<phone-ip>:8440`.
+
+To leave it running with the screen off:
+
+```sh
+termux-wake-lock
+nohup python3 server/bridge.py --port 8440 > ~/genesis.log 2>&1 &
+termux-open-url http://127.0.0.1:8440
+```
+
+Stop it with `pkill -f bridge.py && termux-wake-unlock`. Android will kill the
+process anyway unless you exempt Termux from battery optimisation (Settings ->
+Apps -> Termux -> Battery -> Unrestricted).
+
+Benchmark on the phone before long evolutions:
+
+```sh
+time ./bin/genesis-core --seed 1 --evolve 5000 --quiet --rss
+```
+
+The engine needs ~2.8 MB of RAM and ~0.6 ms per epoch on a laptop, so `+50k`
+in the UI takes roughly one to three minutes on a mid-range phone. Everything
+else - hatching seeds, the map, the receptor viewport, SeedMind import and
+companion chat - is instant.
+
+**Through a tunnel.** If the phone is not on the same network:
+
+```sh
+python3 server/bridge.py --port 8440 &
+ssh -R 80:localhost:8440 nokey@localhost.run     # or ngrok http 8440
+```
+
+Open the URL the tunnel prints. The API has no authentication, so anyone who
+holds the URL can hatch, evolve and delete worlds — treat it as temporary and
+shut the tunnel down when you are done.
+
+**In a hosted workspace** that exposes a port (for example a dev container with
+a forwarded port), start the server on that port and open the forwarded URL:
+
+```sh
+python3 server/bridge.py --host 0.0.0.0 --port 12000
+```
+
+Everything the desktop UI does works from the phone: hatch a seed, fast-forward
+50 000 epochs, watch the receptor viewport, import a SeedMind zip and chat with
+the inhabitant. Long evolutions take real time (~0.6 ms/epoch, so `+50k` is
+about 30 s); the progress bar in the sidebar tracks it.
+
+## 8. CLI
 
 ```sh
 ./bin/genesis-core --seed 7 --preset quantum_attraction --evolve 5000 --json
@@ -264,7 +352,7 @@ the inhabitant act.
 
 ---
 
-## 8. Tests
+## 9. Tests
 
 ```
 make test
@@ -289,14 +377,14 @@ make test
 
 ---
 
-## 9. Determinism
+## 10. Determinism
 
 Fixed `--seed` ⇒ bit-identical worlds. The RNG is SplitMix64 seeding xoshiro256**,
 built with `-ffp-contract=off` and no fast-math, so no FMA contraction or
 reassociation can perturb a trajectory. Save/load reproduces the exact state and
 continues on the same trajectory (`test_persistence`).
 
-## 10. Budget
+## 11. Budget
 
 | metric | value |
 | --- | --- |

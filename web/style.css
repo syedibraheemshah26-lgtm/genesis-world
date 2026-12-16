@@ -376,3 +376,31 @@ input[type="text"]:focus, input[type="number"]:focus { border-color: var(--accen
   .preset-grid { grid-template-columns: 1fr; }
   .companion-body { grid-template-columns: 1fr; }
 }
+
+/* ------------------------------------------------------------------ phone */
+@media (max-width: 760px) {
+  html, body { height: auto; }
+  .topbar { position: sticky; top: 0; z-index: 5; flex-wrap: wrap; height: auto; min-height: 47px; }
+  .shell { height: auto; grid-template-columns: 1fr; }
+  .sidebar { border-right: none; border-bottom: 1px solid var(--line); overflow: visible; }
+  .main {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    padding: 8px;
+    overflow: visible;
+  }
+  .telemetry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .meters { grid-template-columns: 1fr 1fr; }
+  .companion-body { grid-template-columns: 1fr; max-height: none; }
+  .preset-grid, .sliders, .fields { grid-template-columns: 1fr; }
+  /* thumb-sized targets */
+  .btn, .btn.tiny, .tab, .preset, .world, .seg button { min-height: 40px; font-size: 12px; }
+  .btn.tiny { padding: 0 10px; }
+  .world { padding: 10px; }
+  .kv { font-size: 11px; }
+  .viewport-wrap { min-height: 240px; }
+}
+
+@media (pointer: coarse) {
+  .btn, .tab, .preset, .world { -webkit-tap-highlight-color: rgba(53, 224, 200, 0.18); }
+}

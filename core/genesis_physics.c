@@ -87,16 +87,6 @@ static inline void rotate_pair(Cell *p, Cell *q, double a)
     q->im = -re * sn + im * cs;
 }
 
-/* Rotate a cell's complex amplitude by tan(angle) = t (norm preserving). */
-static inline void rotate_cell(Cell *c, double t)
-{
-    double n = 1.0 / sqrt(1.0 + t * t);
-    double cs = n, sn = t * n;
-    double re = c->re, im = c->im;
-    c->re = re * cs - im * sn;
-    c->im = re * sn + im * cs;
-}
-
 static inline double wave_energy(const Cell *c) { return c->re * c->re + c->im * c->im; }
 
 /* ---- separable box blur, radius r, used for the long-range potential ---- */
