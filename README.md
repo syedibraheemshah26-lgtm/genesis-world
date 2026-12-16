@@ -3,7 +3,7 @@
 A multi-seed, self-forming world engine with a SeedMind sensory receptor bridge.
 Portable C11 simulation core, Python standard library server, zero-dependency
 workstation UI. No ML frameworks, no game engine, no external runtime
-dependencies. Baseline resident set size: **~2.5 MB**.
+dependencies. Baseline resident set size: **~2.8 MB**.
 
 Nothing in a world is authored. A seed is a compact primordial energy field, and
 everything that follows — terrain, oceans, climate, weather, acoustics, and the
@@ -300,7 +300,7 @@ continues on the same trajectory (`test_persistence`).
 
 | metric | value |
 | --- | --- |
-| binary | ~60 KB |
-| RSS after 2000 epochs | ~2.5 MB |
+| binary | ~100 KB |
+| RSS after 50 000 epochs | ~2.8 MB |
 | epoch cost (32×24 grid) | ~0.6 ms |
 | 50 000 epochs | ~30 s |
