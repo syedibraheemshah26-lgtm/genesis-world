@@ -1,0 +1,33 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cc: [gcc]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: toolchain
+        run: |
+          ${{ matrix.cc }} --version | head -1
+          python3 --version
+
+      - name: build (strict flags)
+        run: make CC=${{ matrix.cc }} -B all
+
+      - name: C11 suites
+        run: make CC=${{ matrix.cc }} -B test-c
+
+      - name: Python suites
+        run: make test-py
+
+      - name: full suite
+        run: make CC=${{ matrix.cc }} -B test

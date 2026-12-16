@@ -1,0 +1,8 @@
+bin/
+build/
+runtime/
+__pycache__/
+*.pyc
+*.o
+*.dSYM
+.DS_Store

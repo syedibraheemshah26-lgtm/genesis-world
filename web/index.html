@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>genesis-world · multi-seed observatory</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark">◈</span>
+    <span class="name">genesis<span class="dim">/</span>world</span>
+    <span class="tag">multi-seed self-forming engine</span>
+  </div>
+  <div class="statusline">
+    <span class="pill" id="engine-pill">engine · …</span>
+    <span class="pill" id="epoch-pill">epoch · 0</span>
+    <span class="pill" id="drift-pill">ΔE · 0</span>
+    <span class="pill live" id="live-pill">live · off</span>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="side-head">
+      <h2>World Seeds</h2>
+      <button class="btn small" id="new-world-btn" title="Hatch a new world seed">+ New World Seed</button>
+    </div>
+    <div class="world-list" id="world-list"></div>
+
+    <div class="side-block">
+      <label class="file-drop" id="seed-drop">
+        <input type="file" id="seed-file" accept=".zip,application/zip" hidden />
+        <span class="drop-title">Import SeedMind .zip</span>
+        <span class="drop-sub">brain · cortex · mentalese · bond · meta</span>
+      </label>
+      <div class="hint" id="import-hint">drop a SeedMind export to embody it here</div>
+    </div>
+
+    <div class="side-block">
+      <h3>Fast Evolution</h3>
+      <div class="row">
+        <input type="number" id="epoch-input" value="2000" min="0" max="200000" step="500" />
+        <button class="btn" id="evolve-btn">Evolve</button>
+      </div>
+      <div class="quick-row">
+        <button class="btn tiny" data-epochs="500">+500</button>
+        <button class="btn tiny" data-epochs="2000">+2k</button>
+        <button class="btn tiny" data-epochs="10000">+10k</button>
+        <button class="btn tiny" data-epochs="50000">+50k</button>
+      </div>
+      <div class="progress"><div class="bar" id="evolve-bar"></div></div>
+      <div class="hint" id="evolve-hint">primordial cooling → crust → climate → biosphere</div>
+    </div>
+
+    <div class="side-block">
+      <h3>Companion</h3>
+      <div class="kv"><span>inhabitant</span><b id="comp-seed">—</b></div>
+      <div class="kv"><span>mode</span><b id="comp-mode">—</b></div>
+      <div class="kv"><span>frames</span><b id="comp-frames">0</b></div>
+      <div class="kv"><span>actions</span><b id="comp-actions">0</b></div>
+      <button class="btn tiny danger" id="eject-btn">Eject Seed</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="panel map-panel">
+      <div class="panel-head">
+        <h2>Planetary Telemetry</h2>
+        <div class="tabs" id="map-tabs">
+          <button class="tab active" data-layer="terrain">terrain</button>
+          <button class="tab" data-layer="temp">thermal</button>
+          <button class="tab" data-layer="water">water</button>
+          <button class="tab" data-layer="life">life</button>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <canvas id="map-canvas" width="32" height="24"></canvas>
+        <div class="map-legend" id="map-legend"></div>
+      </div>
+      <div class="telemetry" id="telemetry"></div>
+    </section>
+
+    <section class="panel sense-panel">
+      <div class="panel-head">
+        <h2>First-Person Receptors</h2>
+        <div class="tabs" id="sight-tabs">
+          <button class="tab active" data-layer="luminance">luminance</button>
+          <button class="tab" data-layer="depth">depth</button>
+          <button class="tab" data-layer="edges">edges</button>
+          <button class="tab" data-layer="motion">motion</button>
+        </div>
+      </div>
+      <div class="viewport-wrap">
+        <canvas id="sight-canvas" width="16" height="12"></canvas>
+        <div class="viewport-meta" id="viewport-meta">16 × 12 receptor grid</div>
+      </div>
+      <div class="spectrum-block">
+        <div class="sub-label">acoustic spectrum · 16 bands <span id="cadence">cadence 0.00</span></div>
+        <div class="spectrum" id="spectrum"></div>
+      </div>
+      <div class="meters" id="meters"></div>
+    </section>
+
+    <section class="panel companion-panel">
+      <div class="panel-head">
+        <h2>Companion Overlay</h2>
+        <span class="sub-label" id="companion-state">no seed inhabiting this world</span>
+      </div>
+      <div class="companion-body">
+        <div class="chat" id="chat"></div>
+        <div class="actionlog" id="actionlog"></div>
+      </div>
+      <form class="chat-input" id="chat-form">
+        <input type="text" id="chat-text" placeholder="speak to the seed…" autocomplete="off" />
+        <button class="btn" type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="modal" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <h2>Hatch a new world seed</h2>
+      <button class="btn tiny" id="modal-close">✕</button>
+    </div>
+    <div class="preset-grid" id="preset-grid">
+      <button class="preset selected" data-preset="quantum_attraction">
+        <span class="preset-name">Quantum Attraction</span>
+        <span class="preset-sub">cohesive clustering · long-range phase attraction · dense planetary cores</span>
+      </button>
+      <button class="preset" data-preset="pure_wave_emergent">
+        <span class="preset-name">Pure Wave Emergent</span>
+        <span class="preset-sub">no attraction · local resonance only · unexpected self-organised structure</span>
+      </button>
+      <button class="preset" data-preset="custom_seed">
+        <span class="preset-name">Custom Seed</span>
+        <span class="preset-sub">tune the primordial energy yourself</span>
+      </button>
+    </div>
+    <div class="fields">
+      <label>name <input type="text" id="new-name" placeholder="auto" /></label>
+      <label>seed <input type="number" id="new-seed" placeholder="random" /></label>
+    </div>
+    <div class="sliders" id="sliders"></div>
+    <div class="modal-foot">
+      <span class="hint" id="hatch-hint">a seed is a compact primordial energy field</span>
+      <button class="btn primary" id="hatch-btn">Hatch World Seed</button>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
